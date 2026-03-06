@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing & Byudjet Auditi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Floating shapes for background context -->
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+
+        <header class="app-header">
+            <h1 class="logo">Marketing<span>Audit</span></h1>
+            <div class="progress-bar-container" id="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- Questions Container -->
+            <div id="quiz-container" class="card fade-in">
+                <div class="question-header">
+                    <span class="step-indicator" id="step-indicator">1 / 9</span>
+                    <h2 id="question-text" class="question-title">Savol bu yerda bo'ladi</h2>
+                </div>
+
+                <div id="options-container" class="options-grid">
+                    <!-- Options injected by JS -->
+                </div>
+
+                <!-- Inputs for numbers instead of options -->
+                <div id="input-container" class="input-container hidden">
+                    <!-- Input injected by JS -->
+                </div>
+
+                <div class="card-footer">
+                    <button id="prev-btn" class="btn btn-secondary hidden">Ortga</button>
+                    <button id="next-btn" class="btn btn-primary" disabled>Keyingisi</button>
+                </div>
+            </div>
+
+            <!-- Loader Container -->
+            <div id="loader-container" class="card hidden">
+                <div class="loader">
+                    <div class="spinner"></div>
+                    <p class="loader-text">Natijalar hisoblanmoqda...</p>
+                </div>
+            </div>
+
+            <!-- Result Container (Enhanced) -->
+            <div id="result-container" class="result-card hidden">
+                <div class="result-header">
+                    <h2>Auditingiz Natijasi 📊</h2>
+                    <p>Biznesingizning hozirgi holati va marketing byudjeti analizi</p>
+                </div>
+
+                <!-- 1. Executive Summary -->
+                <div class="section-title">Asosiy Ko'rsatkichlar (KPIs)</div>
+                <div class="dashboard-grid">
+                    <div class="dash-card">
+                        <div class="dash-icon">🎯</div>
+                        <h3>Kerakli Mijozlar</h3>
+                        <p class="dash-value" id="res-clients">0</p>
+                        <p class="dash-subtitle">Daromad maqsadi uchun</p>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-icon">👥</div>
+                        <h3>Kerakli Lidlar</h3>
+                        <p class="dash-value" id="res-leads">0</p>
+                        <p class="dash-subtitle">Konversiya asosida</p>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-icon">🏷️</div>
+                        <h3>Lid Narxi (CPL)</h3>
+                        <p class="dash-value" id="res-cpl">$0.00</p>
+                        <p class="dash-subtitle">Bitta lid jalb qilish narxi</p>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-icon">🤝</div>
+                        <h3>Mijoz Narxi (CAC)</h3>
+                        <p class="dash-value" id="res-cac">$0.00</p>
+                        <p class="dash-subtitle">Bitta mijoz tannarxi</p>
+                    </div>
+                </div>
+
+                <!-- 2. Financial & Budget Breakdown -->
+                <div class="section-title">Moliyaviy Byudjet va Yo'qotishlar</div>
+                <div class="finance-breakdown">
+                    <div class="finance-row">
+                        <span>Lidlar uchun toza reklama byudjeti (Minimal):</span>
+                        <strong id="fin-base-budget">$0</strong>
+                    </div>
+                    <div class="finance-row penalty-row hidden" id="fin-crm-penalty-row">
+                        <span>CRM yo'qligi sababli lidlarning kuyish xarajati:</span>
+                        <strong class="text-danger" id="fin-crm-penalty">+$0</strong>
+                    </div>
+                    <div class="finance-row penalty-row hidden" id="fin-sales-penalty-row">
+                        <span>Sotuv bo'limi zaifligi sababli yo'qotilgan daromad (imkoniyat):</span>
+                        <strong class="text-danger" id="fin-sales-penalty">-$0</strong>
+                    </div>
+                    <div class="finance-row total-row">
+                        <span>Tavsiya etilgan xavfsiz reklama byudjeti:</span>
+                        <strong class="text-success" id="fin-total-budget">$0</strong>
+                    </div>
+                    <div class="finance-row roas-row">
+                        <span>Kutilayotgan ROAS (Xarajat qoplnish darajasi):</span>
+                        <strong class="text-primary" id="fin-roas">0x</strong>
+                    </div>
+                </div>
+
+                <!-- 3. Sales Funnel (Marketing Voronkasi) -->
+                <div class="section-title">Prognoz Qilinayotgan Voronka</div>
+                <div class="funnel-container">
+                    <div class="funnel-step">
+                        <div class="funnel-bar" style="width: 100%;"></div>
+                        <div class="funnel-info">
+                            <span class="f-label">Qamrov (Trafik)</span>
+                            <span class="f-value" id="funnel-traffic">0</span>
+                        </div>
+                    </div>
+                    <div class="funnel-step">
+                        <div class="funnel-bar" style="width: 40%;"></div>
+                        <div class="funnel-info">
+                            <span class="f-label">Lidlar (Qiziqqanlar)</span>
+                            <span class="f-value" id="funnel-leads">0</span>
+                        </div>
+                    </div>
+                    <div class="funnel-step">
+                        <div class="funnel-bar" style="width: 15%;"></div>
+                        <div class="funnel-info">
+                            <span class="f-label">Mijozlar (Xarid qildi)</span>
+                            <span class="f-value" id="funnel-customers">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Detailed Audit & Roadmap -->
+                <div class="section-title">Audit Xulosasi & Qadam-baqadam Reja</div>
+                <div class="recommendations-container" id="detailed-audit">
+                    <!-- Injected by JS -->
+                </div>
+
+                <div class="action-footer">
+                    <button id="restart-btn" class="btn btn-secondary">Boshqatdan hisoblash</button>
+                    <button id="download-btn" class="btn btn-primary">Hisobotni PDF ga saqlash</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- html2pdf for download functionality -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
